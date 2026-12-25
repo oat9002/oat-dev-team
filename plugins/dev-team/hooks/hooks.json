@@ -1,0 +1,17 @@
+{
+    "description": "Keeps the reviewer and verifier from editing anything but their own memory.",
+    "hooks": {
+        "PreToolUse": [
+            {
+                "matcher": "Edit|MultiEdit|Write|NotebookEdit",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-checkers.mjs\"",
+                        "timeout": 10
+                    }
+                ]
+            }
+        ]
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "name": "dev-team",
+    "description": "You plan and check the result. A developer, a reviewer and a verifier do the work in a loop.",
+    "author": { "name": "oat9002" },
+    "repository": "https://github.com/oat9002/oat-dev-team"
+}

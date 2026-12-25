@@ -1,0 +1,12 @@
+{
+    "name": "oat-dev-team",
+    "description": "A software engineering team of Claude Code agents, led by a human.",
+    "owner": { "name": "oat9002" },
+    "plugins": [
+        {
+            "name": "dev-team",
+            "source": "./plugins/dev-team",
+            "description": "You plan and check the result. A developer, a reviewer and a verifier do the work in a loop."
+        }
+    ]
+}
