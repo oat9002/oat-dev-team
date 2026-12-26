@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[[FILL: title]]</title>
+<style>
+:root { color-scheme: light dark; --bg:#f6f7f9; --card:#fff; --ink:#1c2430; --dim:#5b6675; --line:#d9dee5; --new:#0b6e4f; --new-bg:#e3f4ec; }
+@media (prefers-color-scheme: dark) { :root { --bg:#12161c; --card:#1b212a; --ink:#e8ecf1; --dim:#a0abba; --line:#333c49; --new:#6fd6ab; --new-bg:#16382c; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, sans-serif; }
+main { max-width:860px; margin:auto; padding:24px 16px 64px; }
+h1 { font-size:1.6rem; line-height:1.25; margin:0 0 4px; text-wrap:balance; }
+h2 { font-size:1.25rem; margin:36px 0 12px; padding-top:20px; border-top:2px solid var(--ink); }
+h3 { font-size:1rem; margin:24px 0 8px; }
+.meta, figcaption, .note { color:var(--dim); font-size:.9rem; }
+code { font:.88em ui-monospace, monospace; overflow-wrap:anywhere; }
+li { margin:4px 0; }
+.views { display:flex; flex-wrap:wrap; gap:20px; align-items:flex-start; }
+.views > figure { flex:1 1 300px; min-width:0; margin:0; }
+figcaption { margin-bottom:8px; font-weight:600; }
+.phone { width:100%; max-width:390px; border:1px solid var(--line); border-radius:24px; overflow:hidden; background:var(--card); }
+.wide { width:100%; border:1px solid var(--line); border-radius:8px; overflow:auto; background:var(--card); }
+.flow { list-style:none; margin:0; padding:0; }
+.flow > li { position:relative; margin:0 0 28px; padding:10px 14px; background:var(--card); border:1px solid var(--line); border-radius:8px; }
+.flow > li:not(:last-child)::after { content:"↓"; position:absolute; left:50%; bottom:-27px; color:var(--dim); }
+.flow > li.changed { border:2px solid var(--new); background:var(--new-bg); }
+.flow > li.changed::before { content:"Changed"; float:right; margin-left:8px; color:var(--new); font-size:.8rem; font-weight:700; }
+.flow small { display:block; color:var(--dim); }
+.diagram { overflow-x:auto; }
+summary { cursor:pointer; font-weight:600; padding:12px 14px; background:var(--card); border:1px solid var(--line); border-radius:8px; }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; font:13px/1.55 ui-monospace, monospace; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px; }
+</style>
+</head>
+<body>
+<main>
+<h1>[[FILL: title]]</h1>
+<p class="meta">[[FILL: owner/repo]] · [[FILL: UI, backend, UI and backend, or other]] · version [[FILL: 1, 2, …]]</p>
+
+<h2>1. For you to review</h2>
+
+<h3>What it does</h3>
+<div id="summary">
+[[FILL: one to three short sentences in p tags. What changes for the user, and why.]]
+</div>
+
+<!-- UI task: keep this block. Otherwise delete it. Use class "wide" for a desktop screen. -->
+<h3>How it will look</h3>
+<div class="views" id="mock">
+<figure><figcaption>Now</figcaption><div class="phone"><template shadowrootmode="open">[[FILL: mock of today's screen, with its own style tag. Delete this figure for a new screen.]]</template></div></figure>
+<figure><figcaption>After</figcaption><div class="phone"><template shadowrootmode="open">[[FILL: mock of the new screen, with its own style tag]]</template></div></figure>
+</div>
+
+<!-- Backend task: keep this block. Otherwise delete it. -->
+<h3>How it works</h3>
+<div class="views" id="diagram">
+<figure><figcaption>Now</figcaption><ol class="flow">
+<li>[[FILL: step]]<small>[[FILL: detail]]</small></li>
+</ol></figure>
+<figure><figcaption>After</figcaption><ol class="flow">
+<li class="changed">[[FILL: step that changes]]<small>[[FILL: detail]]</small></li>
+</ol></figure>
+</div>
+
+<h3>Files that change</h3>
+<ul id="files">
+<li>[[FILL: <code>path</code>: what changes, in a few words]]</li>
+</ul>
+
+<!-- Only if the lead must choose or confirm something. Otherwise delete it. -->
+<h3>Please confirm</h3>
+<ul id="decisions">
+<li>[[FILL: the choice, what the plan assumes, and what would change otherwise]]</li>
+</ul>
+
+<h2>2. For the agents to build</h2>
+<p class="note">Full detail for the developer, reviewer and verifier. It goes into the GitHub issue exactly as written here.</p>
+<details>
+<summary>Show the full plan</summary>
+<pre><!-- agent-plan --></pre>
+</details>
+</main>
+</body>
+</html>

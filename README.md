@@ -20,38 +20,47 @@ you: task -> plan -> YOU APPROVE
 | `reviewer` | Looks for bugs, missed cases and broken conventions |
 | `verifier` | Runs the checks and tests the result against the plan |
 
-## Turn it on in a repo
+## Turn it on
 
-Add this to the repo's `.claude/settings.json`, and commit it:
+**Claude Code in the cloud** loads plugins from your claude.ai account, not from a
+repo's settings. Save this plugin to your account, and it works in all your repos:
 
-```json
-{
-    "extraKnownMarketplaces": {
-        "oat-dev-team": {
-            "source": { "source": "github", "repo": "oat9002/oat-dev-team" }
-        }
-    },
-    "enabledPlugins": { "dev-team@oat-dev-team": true },
-    "env": { "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "0" }
-}
+1. Ask Claude, in a session with this repo, to send you `plugins/dev-team` as a
+   `dev-team.plugin` file.
+2. Press **Save plugin** on the file's card. Do this again after each change here.
+
+**On your own computer**, run:
+
+```
+/plugin install dev-team --marketplace oat9002/oat-dev-team
 ```
 
-The `env` line keeps agent memory on. Cloud sessions turn it off by default, and
-then the agents can't save what they learn. It also turns on Claude's own auto
-memory for the main session in that repo.
+Each project repo also needs:
 
-The repo also needs a `CLAUDE.md` with its test, lint and build commands and its
-rules, because the agents know nothing about any project. `/init` writes a first
-draft.
+- a `CLAUDE.md` with its test, lint and build commands and its rules, because the
+  agents know nothing about any project. `/init` writes a first draft.
+- this in `.claude/settings.json`, so that the agents can save what they learn.
+  Cloud sessions turn agent memory off by default. It also turns on Claude's own
+  auto memory for the main session in that repo.
+
+  ```json
+  { "env": { "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "0" } }
+  ```
 
 ## Use it
 
-```
-/dev-team:team add a monthly budget to each category
-```
+| Command | What it does |
+|---|---|
+| `/dev-team:plan <idea>` | Makes a plan page for you to review, then saves it as a GitHub issue. Writes no code. |
+| `/dev-team:team #<issue>` | Builds an approved plan from an issue |
+| `/dev-team:team <task>` | Plans and builds in one go |
 
-Use it for work with several steps. For a small fix, a normal session is faster
-and cheaper.
+The plan page has two sections. The first is for you: a short summary, a mock UI
+for a UI task or a diagram for a backend task, and the files that change. The
+second has the full detail for the agents. In a public repo, the issue is public.
+
+Use the team for work with several steps. For a small fix, a normal session is
+faster and cheaper.
 
 ## What the agents learn
 
@@ -80,10 +89,10 @@ out of it; those belong in each repo's `CLAUDE.md`. Check your change with:
 ```
 claude plugin validate .
 claude plugin validate plugins/dev-team
-node --test plugins/dev-team/hooks/guard-checkers.test.mjs
+node --test plugins/dev-team/hooks/guard-checkers.test.mjs plugins/dev-team/skills/plan/build-plan.test.mjs
 claude --plugin-dir plugins/dev-team
 ```
 
-There is no version number, so each commit on `main` is a new version. New cloud
-sessions should pick it up. On your own computer, run
+There is no version number, so each commit on `main` is a new version. Save the
+plugin to your account again to use it in the cloud. On your own computer, run
 `/plugin marketplace update oat-dev-team`.
