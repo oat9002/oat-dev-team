@@ -68,6 +68,8 @@ The checks, with results, and what wasn't checked.
 Closes #<issue>
 ```
 
+The last line closes the issue when the PR is merged. Leave it out if there is no issue.
+
 Put long lists, such as every file, in a `<details>` block, or leave them out. Write
 the title as the result for the user, such as "Show a message when a month has no
 transactions", not "Update TransactionList.tsx".

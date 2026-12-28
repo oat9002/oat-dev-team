@@ -76,7 +76,8 @@ it to the lead.
 
 Once it is approved, save the agents' section where the repo keeps its plans, in
 its format, or in `changes/<branch>/plan.md`. For a UI task, save the approved mock
-next to it. Give the agents these paths. If the plan changes later, update the
+next to it. If it came from an issue, put `Issue: #<number>` near the top, so that a later
+session knows which one to close. Give the agents these paths. If the plan changes later, update the
 file. If its goal or scope changes, ask the lead again.
 
 ## 3. Build loop
@@ -135,8 +136,13 @@ Report briefly, then end your turn:
 
 End by asking whether to open a pull request (a merge request on GitLab) and look
 after its comments. Never merge, and never open one before the lead says yes. Write its
-title and description as in `${CLAUDE_SKILL_DIR}/writing.md`, and link the issue with
-`Closes #<number>` if there is one.
+title and description as in `${CLAUDE_SKILL_DIR}/writing.md`.
+
+**Merging must close the issue.** If the work came from an issue, end the description
+with `Closes #<number>` on its own line, then read the description back to check that it
+is there. If the issue is in another project, use its full name: `Closes <project>#<number>`.
+If this pull request does only part of the issue, write `Part of #<number>` instead, and
+tell the lead that the issue will stay open.
 
 If they want changes, go back to the loop, then return to this gate. If they accept,
 open the pull request if they said yes, and go on to steps 5 and 6.
@@ -164,5 +170,5 @@ Do this once the lead has accepted or rejected the result.
 ## 6. Look after the pull request
 
 Once a pull or merge request is open, its comments and failing checks are part of the
-job. Read `${CLAUDE_SKILL_DIR}/comments.md` and follow it, now and each time new
-comments arrive.
+job, and so is closing the issue after the merge. Read `${CLAUDE_SKILL_DIR}/comments.md`
+and follow it, now and each time new comments arrive.

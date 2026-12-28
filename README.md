@@ -77,6 +77,10 @@ It asks you first when a comment would change the plan or is a product choice. I
 pushes fixes and posts replies from your account, marked "Written by Claude Code". It
 never merges, and leaves threads for the commenter to resolve.
 
+Merging closes the issue, because the description ends with `Closes #<number>`. If you
+merge into a branch other than the default, GitHub and GitLab leave the issue open. Run
+the command on the merged pull or merge request, and it closes the issue.
+
 In a Claude cloud session with a GitHub pull request, new comments can reach the session
 by themselves. On GitLab, on your own computer, or after the session has ended, run
 `/dev-team:implement <PR or MR link>`.

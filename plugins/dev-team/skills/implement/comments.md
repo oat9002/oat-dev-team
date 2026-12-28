@@ -25,6 +25,14 @@ Your own replies have a `<!-- dev-team reply-to:<id> -->` marker and come from t
 account you are signed in to. A comment from that account without the marker is from
 the lead. Skip system notes, and bot comments that ask for nothing.
 
+**Check the link to the issue.** If the plan names an issue that this PR finishes, and
+the description has no `Closes #<number>` for it, add that line and keep the rest.
+
+**If the PR is already merged**, skip the comments and check the issue. The merge doesn't
+close it when the PR went into a branch other than the default, or when the project has
+turned this off. If the issue is still open and this PR finished it, close it, and tell
+the lead. If the PR was closed without merging, leave the issue open.
+
 If nothing needs attention, say so and stop.
 
 ## 2. The developer judges each one

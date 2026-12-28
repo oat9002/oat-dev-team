@@ -14,6 +14,7 @@ glab takes the server from the remote. On GitHub, fill in `<owner>/<repo>`.
 | Open issues | `gh api 'repos/<owner>/<repo>/issues?state=open&per_page=100'` (it lists pull requests too) | `glab api 'projects/:fullpath/issues?state=opened&per_page=100'` |
 | Create an issue | `gh api repos/<owner>/<repo>/issues -f title='<title>' -F body=@<folder>/issue.md` | `glab api projects/:fullpath/issues -f title='<title>' -F description=@<folder>/issue.md` |
 | Read an issue | `gh api repos/<owner>/<repo>/issues/<number>` | `glab api projects/:fullpath/issues/<number>` |
+| Close an issue | `gh api repos/<owner>/<repo>/issues/<number> -X PATCH -f state=closed -f state_reason=completed` | `glab api projects/:fullpath/issues/<number> -X PUT -f state_event=close` |
 | Who you are | `gh api user` | `glab api user` |
 
 For a pull request (GitHub) or merge request (GitLab), where `<n>` is its number:
@@ -53,7 +54,8 @@ On GitLab, a comment line that starts with a slash and a word, such as `/close`,
 as a command. Never start a line that way outside a code block.
 
 `Closes #<number>` in the description of a pull request or merge request closes the
-issue when it is merged into the default branch, on both.
+issue when it is merged into the default branch, on both. It doesn't after a merge into
+another branch, and a GitLab project can turn it off, so check the issue after the merge.
 
 ## GitLab through the claude.ai connector
 
@@ -66,6 +68,7 @@ glab. They may be deferred: search for them first.
 | Check the project and its visibility | `get_project` |
 | List or read issues | `list_work_items`, `get_work_item` |
 | Create an issue | `save_work_item` with `type_name: "Issue"` |
+| Close an issue | `save_work_item` with `work_item_iid` and `state: "closed"` |
 | Find a merge request by branch | `list_merge_requests`, then compare `sourceBranch` |
 | Read a merge request, its threads and pipelines | `get_merge_request` with `include: ["discussions", "pipelines"]` |
 | Read a failed job | `get_pipeline` with `include: ["jobs"]`, then `get_job` with `include: ["log"]` |
