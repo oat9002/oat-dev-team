@@ -90,6 +90,10 @@ signed in:
 - GitHub: [`gh`](https://cli.github.com), with `gh auth login`
 - GitLab: [`glab`](https://docs.gitlab.com/cli/), with `glab auth login`
 
+For GitLab, the claude.ai GitLab connector works too, for issues, merge requests and
+comments. It doesn't give git access, so in a cloud session it is enough to plan and to
+read comments, but not to build. Build GitLab projects on your own computer.
+
 ## What the agents learn
 
 Each agent keeps a short memory of what it did well and got wrong, in the project

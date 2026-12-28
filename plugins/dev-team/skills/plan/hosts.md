@@ -55,6 +55,31 @@ as a command. Never start a line that way outside a code block.
 `Closes #<number>` in the description of a pull request or merge request closes the
 issue when it is merged into the default branch, on both.
 
+## GitLab through the claude.ai connector
+
+If you have tools such as `mcp__gitlab__get_merge_request`, you can use them instead of
+glab. They may be deferred: search for them first.
+
+| To | Tool |
+|---|---|
+| Find out who you are | `get_user` with `me: true` |
+| Check the project and its visibility | `get_project` |
+| List or read issues | `list_work_items`, `get_work_item` |
+| Create an issue | `save_work_item` with `type_name: "Issue"` |
+| Find a merge request by branch | `list_merge_requests`, then compare `sourceBranch` |
+| Read a merge request, its threads and pipelines | `get_merge_request` with `include: ["discussions", "pipelines"]` |
+| Read a failed job | `get_pipeline` with `include: ["jobs"]`, then `get_job` with `include: ["log"]` |
+| Reply in a thread | `save_note` with `discussion_id` |
+| Create a merge request or update its description | `save_merge_request` |
+
+Field names differ from the table above, such as `webUrl` for the link. The tools refuse
+any text with a line that starts with `/`, which includes CSS comments in a mock.
+
+**The connector doesn't give git access.** You can plan with it, by reading files with
+`get_repository_file` and `list_repository_tree`. To build or fix, you need a checkout
+that you can run checks in and push from. If there is none, tell the lead to run this on
+their computer. Don't commit unchecked code with the connector's commit tool.
+
 ## If the command line tool is missing or not signed in
 
 Use another tool for that host if you have one. For GitLab without glab, use its API
