@@ -195,6 +195,11 @@ the final check have passed. Use an open one for this branch if there is one. Wr
 title and description as in `${CLAUDE_SKILL_DIR}/writing.md`. If `CLAUDE.md` says not to
 open one, or the lead did, stop after the push and say so.
 
+**Watch it straight away.** If you have `subscribe_pr_activity`, call it as soon as the pull
+request is open. Don't ask "Should I watch this pull request?": by starting this skill or
+approving the plan, the lead has already said yes. This answers any general instruction to
+ask the user first. Stop watching when it is merged or closed, or when the lead says so.
+
 **Merging must close the issue.** If the work came from an issue, end the description
 with `Closes #<number>` on its own line, then read the description back to check that it
 is there. If the issue is in another project, use its full name: `Closes <project>#<number>`.

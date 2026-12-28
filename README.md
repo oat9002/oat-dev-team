@@ -93,8 +93,8 @@ Merging closes the issue, because the description ends with `Closes #<number>`. 
 merge into a branch other than the default, GitHub and GitLab leave the issue open. Run
 the command on the merged pull or merge request, and it closes the issue.
 
-In a Claude cloud session with a GitHub pull request, new comments can reach the session
-by themselves. On GitLab, on your own computer, or after the session has ended, run
+In a Claude cloud session with a GitHub pull request, it watches for new comments and
+failing checks by itself, without asking. On GitLab, on your own computer, or after the session has ended, run
 `/dev-team:implement <PR or MR link>`.
 
 ## GitHub and GitLab

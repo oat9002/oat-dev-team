@@ -97,10 +97,11 @@ Start with what you need from them, if anything. Then one table:
 
 Then the checks with their results, and the link to the PR.
 
-If new comments can reach this session by themselves, such as with
-`subscribe_pr_activity`, turn that on without asking. When a comment arrives, start again at "1. Collect". Otherwise, tell the lead to run
-`/dev-team:implement <PR link>` after new comments, also in a new session. Don't wait or
-poll.
+If you have `subscribe_pr_activity` and aren't watching this PR yet, turn it on now. Don't
+ask: the lead has already agreed to it, as step 5 of the skill says. Tell them in one line
+that you are watching. When a comment or a failing check arrives, start again at
+"1. Collect". Without that tool, tell the lead to run `/dev-team:implement <PR link>` after
+new comments, also in a new session. Don't wait or poll.
 
 If the comments taught the agents something new, do "Learn" in step 5 of the implement
 skill while the PR is still open, and push it to the same branch. A comment
