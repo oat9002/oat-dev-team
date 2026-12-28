@@ -16,6 +16,27 @@ glab takes the server from the remote. On GitHub, fill in `<owner>/<repo>`.
 | Read an issue | `gh api repos/<owner>/<repo>/issues/<number>` | `glab api projects/:fullpath/issues/<number>` |
 | Who you are | `gh api user` | `glab api user` |
 
+For a pull request (GitHub) or merge request (GitLab), where `<n>` is its number:
+
+| | GitHub, after `gh api repos/<owner>/<repo>/` | GitLab, after `glab api projects/:fullpath/` |
+|---|---|---|
+| Find it by branch | `'pulls?state=open&head=<owner>:<branch>'` | `'merge_requests?state=opened&source_branch=<branch>'` |
+| Read it | `pulls/<n>` | `merge_requests/<n>` |
+| Comments on lines | `'pulls/<n>/comments?per_page=100'` | `'merge_requests/<n>/discussions?per_page=100'` (all comments) |
+| General comments | `'issues/<n>/comments?per_page=100'` and `'pulls/<n>/reviews?per_page=100'` | in the same list |
+| Reply in a thread | `pulls/<n>/comments/<first comment id>/replies -F body=@<file>` | `merge_requests/<n>/discussions/<discussion id>/notes -F body=@<file>` |
+| General reply | `issues/<n>/comments -F body=@<file>` | reply in its discussion, as above |
+| Checks | `commits/<head commit>/check-runs` | `merge_requests/<n>/pipelines`, then `pipelines/<id>/jobs` |
+| Create it | `pulls -f title='<title>' -f head=<branch> -f base=<base> -F body=@<file>` | `merge_requests -f title='<title>' -f source_branch=<branch> -f target_branch=<base> -F description=@<file>` |
+| Update the description | `pulls/<n> -X PATCH -F body=@<file>` | `merge_requests/<n> -X PUT -F description=@<file>` |
+
+If a list has 100 items, read the next page with `&page=2`.
+
+**Is a thread resolved?** On GitLab, see `resolved` on its notes, and skip notes with
+`system: true`. On GitHub, use `gh api graphql` with
+`pullRequest.reviewThreads.nodes { isResolved comments(first: 1) { nodes { databaseId } } }`.
+A Claude cloud session refuses GraphQL; use `pulls/<n>/ccr/review_threads` there.
+
 The answers use different names:
 
 | | GitHub | GitLab |
@@ -25,7 +46,11 @@ The answers use different names:
 | Issue link | `html_url` | `web_url` |
 | Issue author | `user.login` | `author.username` |
 | Your account | `login` | `username` |
+| Comment text | `body` | `body` |
 | Request to merge a branch | pull request | merge request |
+
+On GitLab, a comment line that starts with a slash and a word, such as `/close`, runs
+as a command. Never start a line that way outside a code block.
 
 `Closes #<number>` in the description of a pull request or merge request closes the
 issue when it is merged into the default branch, on both.

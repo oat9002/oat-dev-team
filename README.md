@@ -54,10 +54,24 @@ Each project repo also needs:
 | `/dev-team:plan <idea>` | Makes a plan page for you to review, then saves it as a GitHub or GitLab issue. Writes no code. |
 | `/dev-team:team #<issue>` | Builds an approved plan from an issue |
 | `/dev-team:team <task>` | Plans and builds in one go |
+| `/dev-team:pr <number>` | Looks after an open pull or merge request: judges each comment, fixes what makes sense, explains what doesn't, and looks at failing checks |
 
 The plan page has two sections. The first is for you: a short summary, a mock UI
 for a UI task or a diagram for a backend task, and the files that change. The
 second has the full detail for the agents. In a public repo, the issue is public.
+
+## Comments on a pull or merge request
+
+`/dev-team:pr <number>` gives every comment one short reply in plain words:
+
+- **Fixed**: what changed, and the commit
+- **Not changed**: why it doesn't make sense, with evidence
+- **Answer** or **Question**
+
+It asks you first when a comment would change the plan or is a product choice. It
+pushes fixes and posts replies from your account, marked "Written by Claude Code". It
+never merges, and leaves threads for the commenter to resolve. Run it again after new
+comments.
 
 ## GitHub and GitLab
 

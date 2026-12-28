@@ -126,7 +126,9 @@ Report briefly, then end your turn:
 - how many rounds each task took
 
 Never merge. Open a pull request or merge request only if the lead asks, and link the issue in it with
-`Closes #<number>` if there is one. If they want changes, go
+`Closes #<number>` if there is one. Write its title and description as in
+`${CLAUDE_SKILL_DIR}/../pr/writing.md`. Then tell the lead that `/dev-team:pr <number>`
+handles its comments. If they want changes, go
 back to the loop, then return to this gate.
 
 ## 5. Learn
