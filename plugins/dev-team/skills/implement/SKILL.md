@@ -1,7 +1,7 @@
 ---
 name: implement
 description: Build a task or an approved issue with the dev team, then look after its pull or merge request. The user approves the plan and checks the result; developer, reviewer and verifier agents do the work in a loop.
-argument-hint: <task, #issue, or PR/MR number>
+argument-hint: "<task, #issue, or PR/MR number>"
 disable-model-invocation: true
 ---
 
@@ -31,6 +31,21 @@ Start in the right place:
 
 If a new task is a small fix in one file, say that a normal session is cheaper, and let
 the lead choose.
+
+## Keep the lead informed
+
+The lead can't see which skill or agents are running, so say it in plain words.
+
+- **When the build starts**, also when it starts from an approval in the chat: "The dev
+  team (`/dev-team:implement`) is building issue #<number>: a developer builds, then a
+  reviewer and a verifier check."
+- **At each step**, one line: which agent is working, on which task and round, and what
+  the last one found.
+- **When the lead writes during the build**, answer in your next message, before any
+  other update. This also applies when an agent's report arrives at the same time. A
+  question doesn't stop the build. If they change the task or ask you to stop, do that
+  first.
+- **Before you end a turn**, check that every question from the lead has an answer.
 
 ## 1. Understand
 
@@ -66,7 +81,7 @@ number. That is enough to build if all of these are true:
   Compare with `git diff <commit> HEAD -- <files>`, and fetch the commit first if it
   is missing.
 
-Then tell the lead in a line that you are starting, and build. If the code has changed,
+Then tell the lead that the dev team is starting, as in "Keep the lead informed", and build. If the code has changed,
 update the plan in the issue and ask the lead to approve it again. Any other issue is only
 an idea: make a plan for it in that skill's format, and go through Gate 1. If you can't
 edit that issue, create a new one that links to it.

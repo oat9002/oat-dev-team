@@ -1,7 +1,7 @@
 ---
 name: plan
 description: Plan a task and save it as a GitHub or GitLab issue that the lead reviews there, with a mock UI or diagram. When the lead approves, the dev team starts to build it.
-argument-hint: <idea, or #issue to change>
+argument-hint: "<idea, or #issue to change>"
 disable-model-invocation: true
 ---
 
