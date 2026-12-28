@@ -1,7 +1,7 @@
 # Look after a pull request or merge request
 
-This is step 6 of the implement skill. You are still the **coordinator**. When the lead
-starts the skill on a pull or merge request, or says yes to looking after one, that
+This is step 6 of the implement skill. You are still the **coordinator**. Opening a
+pull or merge request in step 5, or being started on one by the lead,
 covers using the agents, pushing fixes to its branch, and replying to its comments.
 Never merge, close, approve or force-push.
 
@@ -46,7 +46,10 @@ anything, and returns one decision for each:
 | **Fix** | The comment is right, and the change belongs in this PR |
 | **Reject** | It is wrong, already handled, would break something, or isn't worth its cost. Needs evidence. |
 | **Answer** | It is a question. Answer it; change code only if the answer shows a problem. |
-| **Ask the lead** | It changes the plan's goal or scope, two reviewers disagree, or it is a product choice |
+| **Ask the lead** | It changes the plan's goal or scope, or "Decide, don't ask" in the skill says to ask |
+
+If two reviewers disagree, or it is a small choice, take the option that fits the plan and
+the project's rules, and say why in the reply.
 
 Judge the point, not the person: a comment isn't right because it sounds sure, and
 isn't wrong because it means more work. If a comment is unclear, answer with one
@@ -95,11 +98,11 @@ Start with what you need from them, if anything. Then one table:
 Then the checks with their results, and the link to the PR.
 
 If new comments can reach this session by themselves, such as with
-`subscribe_pr_activity`, and the lead has agreed that you look after this PR, turn that
-on. When a comment arrives, start again at "1. Collect". Otherwise, tell the lead to run
+`subscribe_pr_activity`, turn that on without asking. When a comment arrives, start again at "1. Collect". Otherwise, tell the lead to run
 `/dev-team:implement <PR link>` after new comments, also in a new session. Don't wait or
 poll.
 
-When the lead has accepted the result, do "5. Learn" of the implement skill. A comment
+If the comments taught the agents something new, do "Learn" in step 5 of the implement
+skill while the PR is still open, and push it to the same branch. A comment
 that led to a fix is a problem that the developer made and the reviewer missed. A
 rejection that turned out to be wrong is a lesson for the developer.

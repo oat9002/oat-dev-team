@@ -1,7 +1,7 @@
 # oat-dev-team
 
 A software engineering team for [Claude Code](https://code.claude.com/docs),
-shared by many repos. You are the lead engineer: you approve the plan and check
+shared by many repos. You are the lead engineer: you approve the plan and merge
 the result. The agents do the work in between.
 
 ```
@@ -11,7 +11,7 @@ you: task -> issue -> YOU APPROVE
            ^                                              | no
            +---------------- findings to fix <------------+
                         |
-                   YOU CHECK THE RESULT -> agents save what they learned
+     agents save what they learned -> pull request -> YOU MERGE
 ```
 
 | Agent | Job |
@@ -67,20 +67,25 @@ On GitHub, the pictures are saved on a separate branch, `dev-team-assets`, becau
 has no way to attach them from a script. Don't merge it. If you delete it, the pictures in
 the issues disappear. GitLab stores them with the project.
 
+Between your approval and the merge, it doesn't ask about low-risk steps, such as fixing a
+small problem that the reviewer found. It does them and tells you. It still asks before it
+changes what you approved, does something that can't easily be undone, or touches secrets,
+permissions or security. It tells you about problems outside the task, but doesn't fix
+them.
+
 Use the team for work with several steps. For a small fix, a normal session is
 faster and cheaper.
 
 ## Comments on a pull or merge request
 
-When you accept the result, `/dev-team:implement` asks whether to open a pull or merge
-request and look after it. If you say yes, it gives every comment one short reply in
-plain words:
+When everything passes, `/dev-team:implement` opens a pull or merge request and looks after
+it. It gives every comment one short reply in plain words:
 
 - **Fixed**: what changed, and the commit
 - **Not changed**: why it doesn't make sense, with evidence
 - **Answer** or **Question**
 
-It asks you first when a comment would change the plan or is a product choice. It
+It asks you first when a comment would change what you approved. It
 pushes fixes and posts replies from your account, marked "Written by Claude Code". It
 never merges, and leaves threads for the commenter to resolve.
 
@@ -109,8 +114,8 @@ read comments, but not to build. Build GitLab projects on your own computer.
 
 Each agent keeps a short memory of what it did well and got wrong, in the project
 repo under `.claude/agent-memory/dev-team-<agent>/`. Lessons come only from results and your
-feedback, and you see each one before it is committed. Delete any line you
-disagree with. In a public repo, the memory is public too.
+feedback, and are part of the pull request. Delete any line you disagree with
+before you merge. In a public repo, the memory is public too.
 
 Finish and merge one team task before you start the next in the same repo, so that
 two branches don't change the same memory file. If they conflict, keep the lessons

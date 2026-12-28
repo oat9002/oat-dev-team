@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Build a task or an approved issue with the dev team, then look after its pull or merge request. The user approves the plan and checks the result; developer, reviewer and verifier agents do the work in a loop.
+description: Build a task or an approved issue with the dev team, open its pull or merge request and look after it. The user approves the plan and merges; developer, reviewer and verifier agents do the work in a loop.
 argument-hint: "<task, #issue, or PR/MR number>"
 disable-model-invocation: true
 ---
@@ -29,8 +29,36 @@ Start in the right place:
   Otherwise ask for a task.
 - **Anything else** is a new task: start at step 1.
 
-If a new task is a small fix in one file, say that a normal session is cheaper, and let
-the lead choose.
+## Decide, don't ask
+
+The lead approves the plan and merges. Between the two, work without them. Starting this
+skill, or approving a plan, covers the agents, commits, pushes to the working branch,
+opening the pull request and looking after it.
+
+**Go ahead, and mention it in the report**, when a step is low risk: it stays within the
+plan's goal, can be undone with a normal commit, and the checks can prove it. For example:
+
+- fixing a concern from the reviewer or verifier in code that this work touches
+- correcting a detail of the plan that turned out wrong, or closing a gap in it
+- choosing between options that the lead wouldn't notice: take the simplest one that
+  follows the project's rules
+
+**Ask first** only when:
+
+- the goal or scope would change, or the lead would see a different product than the one
+  they approved
+- it can't easily be undone, or acts outside the branch and its pull request: deleting
+  data, a migration on real data, a release, a repo setting
+- it touches secrets, permissions or billing, or weakens security or a test
+- the loop has hit its limit (step 3)
+
+Ask everything in one message, with your recommendation, and carry on with whatever
+doesn't depend on the answer. This never overrides `CLAUDE.md`, a permission prompt or a
+denied action.
+
+**A problem outside this work** isn't yours to fix here, even if it is small. Put it in the
+report with a suggested next step. Report a security problem to the lead in the chat only,
+never in an issue, pull request or memory.
 
 ## Keep the lead informed
 
@@ -49,8 +77,7 @@ The lead can't see which skill or agents are running, so say it in plain words.
 
 ## 1. Understand
 
-Read `CLAUDE.md` and the relevant code. Ask the lead only what the code can't
-answer.
+Read `CLAUDE.md` and the relevant code.
 
 Check `git status` and the branch. If there is uncommitted work that isn't part
 of this task, ask the lead what to do with it. If you are on the default branch,
@@ -95,7 +122,8 @@ Once it is approved, save section 2 of the issue where the repo keeps its plans,
 its format, or in `changes/<branch>/plan.md`. For a UI task, save the mock's source
 next to it. If it came from an issue, put `Issue: #<number>` near the top, so that a later
 session knows which one to close. Give the agents these paths. If the plan changes later, update the
-file and the issue. If its goal or scope changes, ask the lead again.
+file and the issue, and say so in the report. If its goal or scope changes, ask the lead
+first.
 
 ## 3. Build loop
 
@@ -111,13 +139,15 @@ from.
    both not to edit or stash, because they share the files.
 3. **Decide.**
    - Reviewer PASS and verifier PASS: commit the task and go to the next one.
-     PASS WITH CONCERNS also passes, unless a concern means that the proof isn't
-     met. Keep concerns for Gate 2.
+     With PASS WITH CONCERNS, send the developer the concerns that are low risk and
+     worth fixing, as in "Decide, don't ask", and check again. Do this once per
+     task, then keep what is left for the report. A concern that means the proof
+     isn't met counts as a failure.
    - Otherwise send every finding to the **same developer** with `SendMessage`,
      in full, with file:line and failing output. Then check again. Continue the
      same reviewer and verifier, and tell them what changed.
    - If the developer disputes a finding, let the reviewer or verifier answer it.
-     If they still disagree, decide from the evidence and record it for Gate 2.
+     If they still disagree, decide from the evidence and record it for the report.
 
 **Stop and ask the lead** when a task has had 5 rounds, when the same problem
 survives 2 fixes, or when the plan is wrong. Say what was tried. Never pass a task
@@ -140,20 +170,30 @@ isn't lost if a cloud machine stops. Never push to the default branch.
 If there was more than one task, run the reviewer and verifier once on the full
 diff from the first starting commit. Problems go back into the loop.
 
-## Gate 2: the lead checks the result
+## 5. Learn, then open the pull request
 
-Report briefly, then end your turn:
+**Learn.** Tell each agent how its work turned out, with evidence. Use `SendMessage`, or
+start the agent again if it is gone.
 
-- what changed for the user, and the branch
-- the checks, with their final lines
-- each proof item, and screenshots if something visible changed
-- open concerns, disputed findings, and what wasn't verified
-- where the work differs from the plan
-- how many rounds each task took
+- **Developer**: what passed the first check, and which findings were confirmed and why
+  they happened
+- **Reviewer**: real bugs it found, false alarms, and bugs it missed that the verifier or
+  the lead found
+- **Verifier**: checks that caught real problems, wrong failures, and things it passed
+  that the lead rejected
 
-End by asking whether to open a pull request (a merge request on GitLab) and look
-after its comments. Never merge, and never open one before the lead says yes. Write its
-title and description as in `${CLAUDE_SKILL_DIR}/writing.md`.
+Ask each to update its memory if there is something new to learn, and skip the others.
+Read the changes under `.claude/agent-memory/`. Remove anything that isn't backed by a
+result, and any secret, personal data or unfixed security problem. Then commit them on
+the same branch.
+
+If a lesson would help in every repo, suggest a change to the agent files in the
+`oat-dev-team` repo in your report. Don't make that change yourself.
+
+**Open the pull request** (a merge request on GitLab) without asking, once every task and
+the final check have passed. Use an open one for this branch if there is one. Write its
+title and description as in `${CLAUDE_SKILL_DIR}/writing.md`. If `CLAUDE.md` says not to
+open one, or the lead did, stop after the push and say so.
 
 **Merging must close the issue.** If the work came from an issue, end the description
 with `Closes #<number>` on its own line, then read the description back to check that it
@@ -161,28 +201,20 @@ is there. If the issue is in another project, use its full name: `Closes <projec
 If this pull request does only part of the issue, write `Part of #<number>` instead, and
 tell the lead that the issue will stay open.
 
-If they want changes, go back to the loop, then return to this gate. If they accept,
-open the pull request if they said yes, and go on to steps 5 and 6.
+## Gate 2: the lead checks the result and merges
 
-## 5. Learn
+Never merge, and never turn on automatic merging. Start step 6, then report briefly:
 
-Do this once the lead has accepted or rejected the result.
+- the link to the pull request, and what changed for the user
+- anything only the lead can decide
+- what you decided without asking, one line each
+- the checks with their final lines, screenshots if something visible changed, and what
+  wasn't verified
+- open concerns, disputed findings, problems outside this work, and what was saved to
+  the agents' memory
 
-1. Tell each agent how its work turned out, with evidence. Use `SendMessage`, or
-   start the agent again if it is gone.
-   - **Developer**: what passed the first check, and which findings were confirmed
-     and why they happened
-   - **Reviewer**: real bugs it found, false alarms, and bugs it missed that the
-     verifier or the lead found
-   - **Verifier**: checks that caught real problems, wrong failures, and things it
-     passed that the lead rejected
-2. Ask each to update its memory if there is something new to learn. Skip an agent
-   that has nothing to learn from.
-3. Show the lead the changes under `.claude/agent-memory/` and ask whether to keep
-   them. Check that they hold no secrets or personal data. Then commit and push
-   what the lead keeps.
-4. If a lesson would help in every repo, suggest a change to the agent files in
-   the `oat-dev-team` repo. Don't make that change yourself.
+End with what happens next, not with a question, unless you need a decision. If the lead
+wants changes, go back to the loop and update the same pull request.
 
 ## 6. Look after the pull request
 

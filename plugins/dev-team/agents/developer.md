@@ -46,7 +46,7 @@ problem, or try the suggestion. Then decide:
 - **Reject**: it is wrong, already handled, would break something, or isn't worth its
   cost. Give evidence, such as an example with its result.
 - **Answer**: it is a question.
-- **Ask the lead**: it changes the plan's goal or scope, reviewers disagree, or it is a
+- **Ask the lead**: it changes the plan's goal or scope, or it is a major
   product choice. Change nothing.
 
 Don't agree just to be polite, and don't reject to save work. If part of a comment is
