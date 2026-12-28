@@ -5,7 +5,7 @@ shared by many repos. You are the lead engineer: you approve the plan and check
 the result. The agents do the work in between.
 
 ```
-you: task -> plan -> YOU APPROVE
+you: task -> issue -> YOU APPROVE
                         |
      developer builds -> reviewer + verifier check -> both pass? -> next task
            ^                                              | no
@@ -51,14 +51,21 @@ Each project repo also needs:
 
 | Command | What it does |
 |---|---|
-| `/dev-team:plan <idea>` | Makes a plan page for you to review, then saves it as a GitHub or GitLab issue. Writes no code. |
-| `/dev-team:implement #<issue>` | Builds an approved plan from an issue |
-| `/dev-team:implement <task>` | Plans and builds in one go |
+| `/dev-team:plan <idea>` | Creates an issue with the plan, without asking first. You review it on the issue page. |
+| `/dev-team:implement #<issue>` | Approves the plan in that issue and builds it |
+| `/dev-team:implement <task>` | The same as `/dev-team:plan`, for a new task |
 | `/dev-team:implement <PR or MR link>` | Handles the comments and failing checks on an open pull or merge request |
 
-The plan page has two sections. The first is for you: a short summary, a mock UI
-for a UI task or a diagram for a backend task, and the files that change. The
-second has the full detail for the agents. In a public repo, the issue is public.
+After the plan is posted, tell Claude in the chat what to change, and it updates the issue.
+Say **approve**, and it starts to build. Comments on the issue don't approve anything.
+
+The issue has two sections. The first is for you: a short summary, pictures of the screen
+for a UI task or diagrams for a backend task, and the files that change. The second has the
+full detail for the agents. In a public repo, the issue is public.
+
+On GitHub, the pictures are saved on a separate branch, `dev-team-assets`, because GitHub
+has no way to attach them from a script. Don't merge it. If you delete it, the pictures in
+the issues disappear. GitLab stores them with the project.
 
 Use the team for work with several steps. For a small fix, a normal session is
 faster and cheaper.
@@ -125,7 +132,7 @@ out of it; those belong in each repo's `CLAUDE.md`. Check your change with:
 ```
 claude plugin validate .
 claude plugin validate plugins/dev-team
-node --test plugins/dev-team/hooks/guard-checkers.test.mjs plugins/dev-team/skills/plan/build-plan.test.mjs
+node --test plugins/dev-team/hooks/guard-checkers.test.mjs plugins/dev-team/skills/plan/build-issue.test.mjs
 claude --plugin-dir plugins/dev-team
 ```
 

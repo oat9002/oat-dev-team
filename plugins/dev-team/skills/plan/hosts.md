@@ -14,6 +14,9 @@ glab takes the server from the remote. On GitHub, fill in `<owner>/<repo>`.
 | Open issues | `gh api 'repos/<owner>/<repo>/issues?state=open&per_page=100'` (it lists pull requests too) | `glab api 'projects/:fullpath/issues?state=opened&per_page=100'` |
 | Create an issue | `gh api repos/<owner>/<repo>/issues -f title='<title>' -F body=@<folder>/issue.md` | `glab api projects/:fullpath/issues -f title='<title>' -F description=@<folder>/issue.md` |
 | Read an issue | `gh api repos/<owner>/<repo>/issues/<number>` | `glab api projects/:fullpath/issues/<number>` |
+| Update an issue | `gh api repos/<owner>/<repo>/issues/<number> -X PATCH -F body=@<folder>/issue.md` | `glab api projects/:fullpath/issues/<number> -X PUT -F description=@<folder>/issue.md` |
+| Comments on an issue | `gh api 'repos/<owner>/<repo>/issues/<number>/comments?per_page=100'` | `glab api 'projects/:fullpath/issues/<number>/notes?per_page=100'` |
+| Upload a picture | `node <this folder>/upload-github.mjs <owner>/<repo> <picture.png> <name.png>` prints the Markdown | `glab api projects/:fullpath/uploads --form file=@<picture.png>` returns it as `markdown` |
 | Close an issue | `gh api repos/<owner>/<repo>/issues/<number> -X PATCH -f state=closed -f state_reason=completed` | `glab api projects/:fullpath/issues/<number> -X PUT -f state_event=close` |
 | Who you are | `gh api user` | `glab api user` |
 
@@ -68,6 +71,7 @@ glab. They may be deferred: search for them first.
 | Check the project and its visibility | `get_project` |
 | List or read issues | `list_work_items`, `get_work_item` |
 | Create an issue | `save_work_item` with `type_name: "Issue"` |
+| Update an issue | `save_work_item` with `work_item_iid` and `description` |
 | Close an issue | `save_work_item` with `work_item_iid` and `state: "closed"` |
 | Find a merge request by branch | `list_merge_requests`, then compare `sourceBranch` |
 | Read a merge request, its threads and pipelines | `get_merge_request` with `include: ["discussions", "pipelines"]` |
@@ -77,6 +81,9 @@ glab. They may be deferred: search for them first.
 
 Field names differ from the table above, such as `webUrl` for the link. The tools refuse
 any text with a line that starts with `/`, which includes CSS comments in a mock.
+
+**The connector can't upload pictures.** Send them to the lead in the chat, and say in the
+issue that they are there.
 
 **The connector doesn't give git access.** You can plan with it, by reading files with
 `get_repository_file` and `list_repository_tree`. To build or fix, you need a checkout
