@@ -3,7 +3,7 @@
 // The reviewer and verifier only check work. Their memory setting also gives
 // them edit tools, so this hook limits those tools to their own memory folder.
 // Exit 2 blocks the edit, and the message on stderr goes to the agent.
-// It does not cover files changed through Bash. The team skill checks for that.
+// It does not cover files changed through Bash. The implement skill checks for that.
 import path from "node:path";
 
 // "verifier" is a project's own verifier, which the team uses when there is one.

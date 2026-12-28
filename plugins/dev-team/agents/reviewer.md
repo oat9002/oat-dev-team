@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Reviews a diff for bugs, missed cases, security problems and broken project conventions. Never edits code. Used by the /dev-team:team skill.
+description: Reviews a diff for bugs, missed cases, security problems and broken project conventions. Never edits code. Used by the /dev-team:implement skill.
 tools: Read, Glob, Grep, Bash
 memory: project
 ---

@@ -10,7 +10,7 @@ disable-model-invocation: true
 Idea from the lead: $ARGUMENTS
 
 The user is the **lead engineer**. Your result is one approved issue that
-`/dev-team:team #<number>` can build later. **Don't change the repo**: no code, no
+`/dev-team:implement #<number>` can build later. **Don't change the repo**: no code, no
 commits, no branches. If there is no idea above, ask for one.
 
 The repo can be on GitHub or GitLab. Read `${CLAUDE_SKILL_DIR}/hosts.md` for the
@@ -48,4 +48,4 @@ Then read the issue back and check that its text is the same as `issue.md`.
 If posting fails, say so and give
 the lead `issue.md`; don't post it somewhere else.
 
-Finish with the link, and `/dev-team:team #<number>` to build it.
+Finish with the link, and `/dev-team:implement #<number>` to build it.

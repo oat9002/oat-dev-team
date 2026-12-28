@@ -1,11 +1,11 @@
 ---
-name: team
-description: Run a task with the dev team. The user approves the plan and checks the result; developer, reviewer and verifier agents do the work in a loop.
-argument-hint: <task, or #issue>
+name: implement
+description: Build a task or an approved issue with the dev team, then look after its pull or merge request. The user approves the plan and checks the result; developer, reviewer and verifier agents do the work in a loop.
+argument-hint: <task, #issue, or PR/MR number>
 disable-model-invocation: true
 ---
 
-# Run a task with the dev team
+# Implement a task with the dev team
 
 Task from the lead: $ARGUMENTS
 
@@ -20,9 +20,17 @@ these agents:
 | Reviewer | `dev-team:reviewer` |
 | Verifier | `verifier` if the repo has `.claude/agents/verifier.md`, otherwise `dev-team:verifier` |
 
-If there is no task above, ask for one. If it is an issue number or link, start at
-"From an issue". If the task is a small fix in one file,
-say that a normal session is cheaper, and let the lead choose.
+Start in the right place:
+
+- **A pull request or merge request** (a link, `PR 12`, `!12`, or a `#12` that turns
+  out to be a pull request on GitHub): go straight to "6. Look after the pull request".
+- **An issue number or link**: start at "From an issue".
+- **Nothing**: if the current branch has an open pull or merge request, go to step 6.
+  Otherwise ask for a task.
+- **Anything else** is a new task: start at step 1.
+
+If a new task is a small fix in one file, say that a normal session is cheaper, and let
+the lead choose.
 
 ## 1. Understand
 
@@ -125,11 +133,13 @@ Report briefly, then end your turn:
 - where the work differs from the plan
 - how many rounds each task took
 
-Never merge. Open a pull request or merge request only if the lead asks, and link the issue in it with
-`Closes #<number>` if there is one. Write its title and description as in
-`${CLAUDE_SKILL_DIR}/../pr/writing.md`. Then tell the lead that `/dev-team:pr <number>`
-handles its comments. If they want changes, go
-back to the loop, then return to this gate.
+End by asking whether to open a pull request (a merge request on GitLab) and look
+after its comments. Never merge, and never open one before the lead says yes. Write its
+title and description as in `${CLAUDE_SKILL_DIR}/writing.md`, and link the issue with
+`Closes #<number>` if there is one.
+
+If they want changes, go back to the loop, then return to this gate. If they accept,
+open the pull request if they said yes, and go on to steps 5 and 6.
 
 ## 5. Learn
 
@@ -150,3 +160,9 @@ Do this once the lead has accepted or rejected the result.
    what the lead keeps.
 4. If a lesson would help in every repo, suggest a change to the agent files in
    the `oat-dev-team` repo. Don't make that change yourself.
+
+## 6. Look after the pull request
+
+Once a pull or merge request is open, its comments and failing checks are part of the
+job. Read `${CLAUDE_SKILL_DIR}/comments.md` and follow it, now and each time new
+comments arrive.

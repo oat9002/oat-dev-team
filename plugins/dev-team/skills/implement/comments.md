@@ -1,21 +1,13 @@
----
-name: pr
-description: Look after an open pull request or merge request. The developer judges each comment, fixes what makes sense, and explains politely when it doesn't. Also handles failing checks.
-argument-hint: <PR or MR number, or nothing for this branch>
-disable-model-invocation: true
----
-
 # Look after a pull request or merge request
 
-Which one: $ARGUMENTS (if empty, the open one for the current branch)
-
-The user is the **lead engineer**. You are the **coordinator**. By starting this
-skill the lead has asked you to use the dev team's agents, push fixes to this
-branch, and reply to its comments. Never merge, close, approve or force-push.
+This is step 6 of the implement skill. You are still the **coordinator**. When the lead
+starts the skill on a pull or merge request, or says yes to looking after one, that
+covers using the agents, pushing fixes to its branch, and replying to its comments.
+Never merge, close, approve or force-push.
 
 Below, "PR" also means a GitLab merge request. Read
-`${CLAUDE_SKILL_DIR}/../plan/hosts.md` for the commands on each host, and
-`${CLAUDE_SKILL_DIR}/writing.md` before you write anything on the PR.
+`../plan/hosts.md` for the commands on each host, and `writing.md` in this folder before
+you write anything on the PR.
 
 ## 1. Collect
 
@@ -66,7 +58,7 @@ put it first in your report so that they can overrule it.
 The developer makes the fixes, with tests where behavior changes. Then run the
 reviewer and the verifier (the repo's own `verifier` if it has
 `.claude/agents/verifier.md`, otherwise `dev-team:verifier`) on the changes, and loop
-until both pass, as in "3. Build loop" of `${CLAUDE_SKILL_DIR}/../team/SKILL.md`. Its
+until both pass, as in "3. Build loop". Its
 limits and its check for unwanted edits apply here too.
 
 For a failing check, read its log and find the cause. If this PR didn't cause it, say
@@ -95,10 +87,11 @@ Start with what you need from them, if anything. Then one table:
 Then the checks with their results, and the link to the PR.
 
 If new comments can reach this session by themselves, such as with
-`subscribe_pr_activity`, offer to watch the PR. When one arrives, start again at
-step 1. Otherwise, tell the lead to run `/dev-team:pr <number>` again after new
-comments. Don't wait or poll.
+`subscribe_pr_activity`, and the lead has agreed that you look after this PR, turn that
+on. When a comment arrives, start again at "1. Collect". Otherwise, tell the lead to run
+`/dev-team:implement <PR link>` after new comments, also in a new session. Don't wait or
+poll.
 
-When the lead has accepted the result, do step "5. Learn" of the team skill. A comment
+When the lead has accepted the result, do "5. Learn" of the implement skill. A comment
 that led to a fix is a problem that the developer made and the reviewer missed. A
 rejection that turned out to be wrong is a lesson for the developer.

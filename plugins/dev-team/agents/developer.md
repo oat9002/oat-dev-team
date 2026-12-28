@@ -1,6 +1,6 @@
 ---
 name: developer
-description: Builds one task from an approved plan, with tests, and fixes what the reviewer and verifier find. Judges and fixes comments on a pull or merge request. Used by the /dev-team:team and /dev-team:pr skills.
+description: Builds one task from an approved plan, with tests, and fixes what the reviewer and verifier find. Judges and fixes comments on a pull or merge request. Used by the /dev-team:implement skill.
 memory: project
 ---
 
