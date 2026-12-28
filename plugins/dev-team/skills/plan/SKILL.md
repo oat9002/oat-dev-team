@@ -1,17 +1,20 @@
 ---
 name: plan
-description: Plan a task with the lead, show it as an HTML page with a mock UI or diagram, and save the approved plan as a GitHub issue. Writes no code.
+description: Plan a task with the lead, show it as an HTML page with a mock UI or diagram, and save the approved plan as a GitHub or GitLab issue. Writes no code.
 argument-hint: <idea>
 disable-model-invocation: true
 ---
 
-# Plan a task and save it as a GitHub issue
+# Plan a task and save it as an issue
 
 Idea from the lead: $ARGUMENTS
 
-The user is the **lead engineer**. Your result is one approved GitHub issue that
+The user is the **lead engineer**. Your result is one approved issue that
 `/dev-team:team #<number>` can build later. **Don't change the repo**: no code, no
 commits, no branches. If there is no idea above, ask for one.
+
+The repo can be on GitHub or GitLab. Read `${CLAUDE_SKILL_DIR}/hosts.md` for the
+commands to use on each.
 
 ## 1. Understand
 
@@ -39,13 +42,10 @@ version number, say what changed, and ask again.
 
 ## 4. Create the issue
 
-Post `issue.md` unchanged, with the approved title:
+Post `issue.md` unchanged, with the approved title, using the command in `hosts.md`.
+Then read the issue back and check that its text is the same as `issue.md`.
 
-```bash
-gh api repos/<owner>/<repo>/issues -f title='<title>' -F body=@<folder>/issue.md --jq .html_url
-```
-
-Use another GitHub tool if `gh` isn't available. If posting fails, say so and give
+If posting fails, say so and give
 the lead `issue.md`; don't post it somewhere else.
 
 Finish with the link, and `/dev-team:team #<number>` to build it.

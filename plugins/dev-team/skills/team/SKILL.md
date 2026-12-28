@@ -46,13 +46,14 @@ issue unless they ask.
 
 ### From an issue
 
-`/dev-team:plan` saves approved plans as issues. Read the issue with
-`gh api repos/<owner>/<repo>/issues/<number>`.
+`/dev-team:plan` saves approved plans as issues, on GitHub or GitLab. Read
+`${CLAUDE_SKILL_DIR}/../plan/hosts.md` for the commands and field names on each, then
+read the issue.
 
 The plan is **already approved** only if all of these are true:
 
 - its body starts with `<!-- dev-team-plan base:<commit> -->`
-- its author (`user.login`) is the account from `gh api user`
+- its author is the account you are signed in to
 - the files it names haven't changed since that commit in a way that affects it.
   Compare with `git diff <commit> HEAD -- <files>`, and fetch the commit first if it
   is missing.
@@ -124,7 +125,7 @@ Report briefly, then end your turn:
 - where the work differs from the plan
 - how many rounds each task took
 
-Never merge. Open a pull request only if the lead asks, and link the issue in it with
+Never merge. Open a pull request or merge request only if the lead asks, and link the issue in it with
 `Closes #<number>` if there is one. If they want changes, go
 back to the loop, then return to this gate.
 

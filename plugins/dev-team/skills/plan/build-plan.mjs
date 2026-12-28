@@ -2,7 +2,7 @@
 // Usage: node build-plan.mjs <folder> <base-commit>
 // Reads  <folder>/draft.html (the filled template) and <folder>/agent-plan.md.
 // Writes <folder>/plan.html (the page the lead reviews) and <folder>/issue.md
-// (the GitHub issue), so that both always hold the same plan.
+// (the GitHub or GitLab issue), so that both always hold the same plan.
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
@@ -76,7 +76,18 @@ const issue = [
     .filter(Boolean)
     .join("\n\n");
 
-// GitHub refuses a longer issue body.
+// GitLab runs lines such as "/close" as commands, except inside code blocks.
+let fence = "";
+for (const line of issue.split("\n")) {
+    const mark = line.match(/^\s*(`{3,}|~{3,})/)?.[1];
+    if (mark && !fence) fence = mark;
+    else if (mark && mark[0] === fence[0] && mark.length >= fence.length) fence = "";
+    else if (!fence && /^\s*\/[a-z]/i.test(line)) {
+        fail(`GitLab could run this line as a command. Put it in backticks: ${line.trim()}`);
+    }
+}
+
+// GitHub refuses a longer issue body. GitLab allows more, but this is long enough.
 if (issue.length > 65000) {
     fail(`The issue would be ${issue.length} characters; GitHub allows 65536. Split the work.`);
 }

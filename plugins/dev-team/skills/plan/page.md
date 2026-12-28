@@ -14,7 +14,7 @@ Work in a temporary folder outside the repo, such as the session's scratchpad.
 2. Write the second section as Markdown in `agent-plan.md`.
 3. Run `node <this folder>/build-plan.mjs <temporary folder> <base commit>`, with
    the full id of the default branch commit that you planned against. It writes
-   `plan.html` for the lead and `issue.md` for GitHub.
+   `plan.html` for the lead and `issue.md` for GitHub or GitLab.
 4. Look at the page before the lead does, if you have a browser: take a
    screenshot at phone width, and check that the mock and diagram are right and
    nothing is cut off.
@@ -68,6 +68,9 @@ Everything a developer needs to build this without asking. Use these headings:
 For a backend task, add the "after" flow as a `mermaid` block, because the issue
 can't show the page's diagram. For a UI task, describe spacing, states and wording
 that the mock can't show; the script adds the mock's source.
+
+Don't start a line with a slash and a word, such as `/more opens the form`, outside a
+code block. GitLab can run such a line as a command. Put it in backticks.
 
 Check every path, function and command against the code. Don't write "update as
 needed": decide it here, or list it under **Please confirm**. The issue may be

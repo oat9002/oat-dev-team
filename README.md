@@ -51,13 +51,22 @@ Each project repo also needs:
 
 | Command | What it does |
 |---|---|
-| `/dev-team:plan <idea>` | Makes a plan page for you to review, then saves it as a GitHub issue. Writes no code. |
+| `/dev-team:plan <idea>` | Makes a plan page for you to review, then saves it as a GitHub or GitLab issue. Writes no code. |
 | `/dev-team:team #<issue>` | Builds an approved plan from an issue |
 | `/dev-team:team <task>` | Plans and builds in one go |
 
 The plan page has two sections. The first is for you: a short summary, a mock UI
 for a UI task or a diagram for a backend task, and the files that change. The
 second has the full detail for the agents. In a public repo, the issue is public.
+
+## GitHub and GitLab
+
+Your projects can be on either, including your company's own server. Claude picks the
+right one from the repo's `origin` remote. It needs the matching command line tool,
+signed in:
+
+- GitHub: [`gh`](https://cli.github.com), with `gh auth login`
+- GitLab: [`glab`](https://docs.gitlab.com/cli/), with `glab auth login`
 
 Use the team for work with several steps. For a small fix, a normal session is
 faster and cheaper.

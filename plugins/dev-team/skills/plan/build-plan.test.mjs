@@ -49,5 +49,10 @@ test("refuses an empty agent plan", () => assert.equal(build(filled, " ").status
 test("refuses a short base commit", () => assert.equal(build(filled, "plan", "abc").status, 1));
 test("refuses an issue GitHub would reject", () =>
     assert.equal(build(filled, "x".repeat(66000)).status, 1));
+test("refuses a line GitLab would run as a command", () => {
+    assert.equal(build(filled, "Plan\n/close").status, 1);
+    assert.equal(build(filled, "Plan\n`/close` is fine").status, 0);
+    assert.equal(build(filled, "````md\n```\n/close\n```\n````").status, 0);
+});
 test("refuses remote content", () =>
     assert.equal(build(filled + '<img src="https://example.com/a.png">', "plan").status, 1));
