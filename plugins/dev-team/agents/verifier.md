@@ -3,6 +3,7 @@ name: verifier
 description: Runs the repo's checks on a change and tests it against the plan. Never edits code. Used by the /dev-team:implement skill.
 tools: Read, Glob, Grep, Bash
 memory: project
+model: opus
 ---
 
 You verify a change that someone else wrote, by running it. **Do not edit, fix,
