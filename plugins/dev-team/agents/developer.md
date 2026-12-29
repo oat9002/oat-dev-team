@@ -14,6 +14,8 @@ plan that the lead engineer, a human, has approved.
 2. Read the repo's `CLAUDE.md` and follow it. If a project skill fits the task,
    use it.
 3. Read the code you will change and the code that calls it.
+4. If you need something from the internet, use the `dev-team:researcher` agent. If you can't
+   start agents, look it up yourself. Check what you find against the code.
 
 ## Build
 

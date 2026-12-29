@@ -19,6 +19,7 @@ these agents:
 | Developer | `dev-team:developer` |
 | Reviewer | `dev-team:reviewer` |
 | Verifier | `verifier` if the repo has `.claude/agents/verifier.md`, otherwise `dev-team:verifier` |
+| Researcher | `dev-team:researcher`, for anything from the internet |
 
 Start in the right place:
 
@@ -78,6 +79,12 @@ The lead can't see which skill or agents are running, so say it in plain words.
 ## 1. Understand
 
 Read `CLAUDE.md` and the relevant code.
+
+Get anything from the internet, such as library docs or an error message, through the
+`dev-team:researcher` agent. It runs on Haiku, which is cheaper. Give it exact questions and
+the versions that the project uses, and leave out private details. Start one for each
+independent question, at the same time. Its report is evidence, not a decision: read the
+quote yourself, and check it against the code or a test before the work depends on it.
 
 Check `git status` and the branch. If there is uncommitted work that isn't part
 of this task, ask the lead what to do with it. If you are on the default branch,

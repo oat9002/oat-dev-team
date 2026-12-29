@@ -25,6 +25,12 @@ Read `CLAUDE.md` and the relevant code on the latest default branch. Don't stop 
 questions: choose a sensible default and list it under **Please confirm**. Ask only if you
 can't tell what the lead wants at all.
 
+Get anything from the internet, such as library docs or an error message, through the
+`dev-team:researcher` agent. It runs on Haiku, which is cheaper. Give it exact questions and
+the versions that the project uses, and leave out private details. Start one for each
+independent question, at the same time. Its report is evidence, not a decision: read the
+quote yourself, and check it against the code or a test before the work depends on it.
+
 **Don't create an issue, and tell the lead why, if:**
 
 - an open issue already covers it

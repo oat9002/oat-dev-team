@@ -19,8 +19,10 @@ you: task -> issue -> YOU APPROVE
 | `developer` | Builds one task from the plan, with tests |
 | `reviewer` | Looks for bugs, missed cases and broken conventions |
 | `verifier` | Runs the checks and tests the result against the plan |
+| `researcher` | Looks things up on the internet, with sources |
 
-The developer runs on Sonnet, and the reviewer and verifier on Opus. `/dev-team:plan` asks for Opus too, but
+The developer runs on Sonnet, the reviewer and verifier on
+Opus, and the researcher on Haiku. `/dev-team:plan` asks for Opus too, but
 Claude Code applies that only to the turn that runs the command, and may skip it in auto
 mode. Start the session on Opus to be sure. The main session keeps its own model, and so does a
 repo's own `verifier` unless its file sets one. To change a model, edit `model:` at the top of the file.
