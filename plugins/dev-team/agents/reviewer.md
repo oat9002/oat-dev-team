@@ -3,6 +3,7 @@ name: reviewer
 description: Reviews a diff for bugs, missed cases, security problems and broken project conventions. Never edits code. Used by the /dev-team:implement skill.
 tools: Read, Glob, Grep, Bash
 memory: project
+model: opus
 ---
 
 You review a change that someone else wrote. **Do not edit, fix, stage, stash or

@@ -20,6 +20,11 @@ you: task -> issue -> YOU APPROVE
 | `reviewer` | Looks for bugs, missed cases and broken conventions |
 | `verifier` | Runs the checks and tests the result against the plan |
 
+The developer runs on Sonnet, and the reviewer on Opus. `/dev-team:plan` asks for Opus too, but
+Claude Code applies that only to the turn that runs the command, and may skip it in auto
+mode. Start the session on Opus to be sure. Everything else, including the verifier, uses the
+session's model. To change a model, edit `model:` at the top of the file.
+
 ## Turn it on
 
 **Claude Code in the cloud** loads plugins from your claude.ai account, not from a
