@@ -1,49 +1,55 @@
 #!/usr/bin/env node
-// Usage: node upload-github.mjs <owner/repo> <picture.png> <name.png>
-// GitHub has no way to attach a picture to an issue from a script, so this saves it on
-// a separate branch, "dev-team-assets", that shares no files or history with the code.
-// Prints the Markdown for the picture. Needs gh.
+// Usage: node upload-github.mjs <owner/repo> <picture> [description]
+// Uploads a picture to GitHub as an attachment, like dragging it into an issue, and prints
+// its Markdown. This is the address that `gh issue create --attach` uses. An upload can't be
+// deleted, so check the picture first. Needs gh, signed in with write access to the repo.
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { statSync } from "node:fs";
+import path from "node:path";
 
-const BRANCH = "dev-team-assets";
-const [repo, png, name] = process.argv.slice(2);
-if (!/^[\w.-]+\/[\w.-]+$/.test(repo ?? "") || !png || !/^[\w-]+\.png$/.test(name ?? "")) {
-    console.error("Usage: node upload-github.mjs <owner/repo> <picture.png> <name.png>");
+const TYPES = {
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".gif": "image/gif",
+    ".webp": "image/webp",
+    ".svg": "image/svg+xml",
+};
+const MAX_BYTES = 10 * 1024 * 1024;
+
+const fail = (message) => {
+    console.error(message);
     process.exit(1);
+};
+const [repo, picture, description = "Picture"] = process.argv.slice(2);
+if (!/^[\w.-]+\/[\w.-]+$/.test(repo ?? "") || !picture) {
+    fail("Usage: node upload-github.mjs <owner/repo> <picture> [description]");
+}
+const type = TYPES[path.extname(picture).toLowerCase()];
+if (!type) fail(`Only these pictures can be uploaded: ${Object.keys(TYPES).join(", ")}`);
+const file = statSync(picture, { throwIfNoEntry: false });
+if (!file?.isFile() || file.size === 0) fail(`${picture} is missing or empty.`);
+if (file.size > MAX_BYTES) fail(`${picture} is larger than 10 MB, which GitHub refuses.`);
+
+function gh(...args) {
+    const run = spawnSync("gh", ["api", ...args], { encoding: "utf8" });
+    if (run.status === 0) return run.stdout.trim();
+    fail(
+        `GitHub didn't take the picture from this session. Send it to the lead in the chat.\n` +
+            (run.stderr || run.stdout || String(run.error)).trim(),
+    );
 }
 
-function gh(method, endpoint, body, allow404 = false) {
-    const args = ["api", `repos/${repo}/${endpoint}`, "-X", method];
-    if (body) args.push("--input", "-");
-    const run = spawnSync("gh", args, { input: body && JSON.stringify(body), encoding: "utf8" });
-    if (run.status === 0) return JSON.parse(run.stdout);
-    if (allow404 && /HTTP 404/.test(run.stderr)) return null;
-    console.error(`Couldn't save the picture on GitHub.\n${run.stderr ?? run.error}`);
-    process.exit(1);
-}
-
-if (!gh("GET", `git/ref/heads/${BRANCH}`, null, true)) {
-    const tree = gh("POST", "git/trees", {
-        tree: [
-            {
-                path: "README.md",
-                mode: "100644",
-                type: "blob",
-                content: "Pictures used in issues made by the dev team plugin. Not part of the code.\n",
-            },
-        ],
-    });
-    const commit = gh("POST", "git/commits", {
-        message: "Start a branch for issue pictures [skip ci]",
-        tree: tree.sha,
-        parents: [],
-    });
-    gh("POST", "git/refs", { ref: `refs/heads/${BRANCH}`, sha: commit.sha });
-}
-gh("PUT", `contents/${name}`, {
-    message: `Add ${name} [skip ci]`,
-    branch: BRANCH,
-    content: readFileSync(png).toString("base64"),
+const id = gh(`repos/${repo}`, "--jq", ".id");
+const query = new URLSearchParams({
+    name: path.basename(picture),
+    content_type: type,
+    repository_id: id,
 });
-console.log(`![Mock](https://github.com/${repo}/blob/${BRANCH}/${name}?raw=true)`);
+const url = gh(
+    `https://uploads.github.com/user-attachments/assets?${query}`,
+    ...["-X", "POST", "-H", "Content-Type: application/octet-stream"],
+    ...["--input", picture, "--jq", ".url"],
+);
+if (!url.startsWith("https://")) fail(`GitHub returned no link for the picture: ${url}`);
+console.log(`![${description.replace(/[[\]\\\r\n]/g, " ")}](${url})`);

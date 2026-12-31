@@ -16,7 +16,7 @@ glab takes the server from the remote. On GitHub, fill in `<owner>/<repo>`.
 | Read an issue | `gh api repos/<owner>/<repo>/issues/<number>` | `glab api projects/:fullpath/issues/<number>` |
 | Update an issue | `gh api repos/<owner>/<repo>/issues/<number> -X PATCH -F body=@<folder>/issue.md` | `glab api projects/:fullpath/issues/<number> -X PUT -F description=@<folder>/issue.md` |
 | Comments on an issue | `gh api 'repos/<owner>/<repo>/issues/<number>/comments?per_page=100'` | `glab api 'projects/:fullpath/issues/<number>/notes?per_page=100'` |
-| Upload a picture | `node <this folder>/upload-github.mjs <owner>/<repo> <picture.png> <name.png>` prints the Markdown | `glab api projects/:fullpath/uploads --form file=@<picture.png>` returns it as `markdown` |
+| Upload a picture | `node <this folder>/upload-github.mjs <owner>/<repo> <picture> "<description>"` prints the Markdown | `glab api projects/:fullpath/uploads --form file=@<picture.png>` returns it as `markdown` |
 | Close an issue | `gh api repos/<owner>/<repo>/issues/<number> -X PATCH -f state=closed -f state_reason=completed` | `glab api projects/:fullpath/issues/<number> -X PUT -f state_event=close` |
 | Who you are | `gh api user` | `glab api user` |
 
@@ -81,6 +81,12 @@ glab. They may be deferred: search for them first.
 
 Field names differ from the table above, such as `webUrl` for the link. The tools refuse
 any text with a line that starts with `/`, which includes CSS comments in a mock.
+
+**Never store a picture on a branch.** It belongs in the issue, pull request or comment
+itself. A Claude cloud session can't upload one to GitHub yet, because its GitHub access
+refuses files. Try once per session. If it is refused, don't look for another way: write
+"Picture to add: `<file name>`" where it belongs, send the file to the lead in the chat, and
+ask them to edit the issue or pull request and drag it onto that line.
 
 **The connector can't upload pictures.** Send them to the lead in the chat, and say in the
 issue that they are there.

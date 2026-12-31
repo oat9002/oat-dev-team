@@ -45,11 +45,13 @@ Short and in plain words. No code, and no detail that belongs in section 2.
      state only if the task changes it.
 2. Take each picture: `node <this folder>/screenshot.mjs <mock.html> <picture.png> 520 <height>`.
    Look at it, and fix it if something is cut off or wrong.
-3. Upload it as in `hosts.md`, and put the Markdown in place of `[[IMAGE: …]]`. Name it
-   `<short-title>-<now|after>-v<version>-<date and time>.png`, and never reuse a name.
+3. Upload it as in `hosts.md`, and put the Markdown in place of `[[IMAGE: …]]`. Name the file
+   `<short-title>-<now|after>-v<version>.png`. An upload can't be deleted, so check the
+   picture first.
 
-If you can't make or upload pictures, describe the screen in a few words in the issue, say
-that the picture is missing, and send the lead the picture or the mock in the chat.
+If a picture can't be uploaded, follow `hosts.md`, and also describe the screen in a few
+words in the issue. When you update the issue later, keep any picture that the lead added,
+unless a newer one replaces it.
 
 ## Section 2: for the agents
 

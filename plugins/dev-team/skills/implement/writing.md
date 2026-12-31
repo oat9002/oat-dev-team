@@ -57,7 +57,7 @@ Otherwise:
 Two or three sentences: what a user can do or see now, and why.
 
 ## Screenshots
-Before and after, if something visible changed.
+Before and after, if something visible changed. Upload them as in `../plan/hosts.md`.
 
 ## Please look at
 Up to three places or choices that need a person's judgment.

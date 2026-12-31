@@ -70,9 +70,9 @@ The issue has two sections. The first is for you: a short summary, pictures of t
 for a UI task or diagrams for a backend task, and the files that change. The second has the
 full detail for the agents. In a public repo, the issue is public.
 
-On GitHub, the pictures are saved on a separate branch, `dev-team-assets`, because GitHub
-has no way to attach them from a script. Don't merge it. If you delete it, the pictures in
-the issues disappear. GitLab stores them with the project.
+Pictures are uploaded into the issue, pull request or merge request itself. A cloud session
+can't do this on GitHub yet, so it sends you the pictures in the chat, and you drag them in.
+On your own computer it works by itself.
 
 Between your approval and the merge, it doesn't ask about low-risk steps, such as fixing a
 small problem that the reviewer found. It does them and tells you. It still asks before it
@@ -144,7 +144,7 @@ out of it; those belong in each repo's `CLAUDE.md`. Check your change with:
 ```
 claude plugin validate .
 claude plugin validate plugins/dev-team
-node --test plugins/dev-team/hooks/guard-checkers.test.mjs plugins/dev-team/skills/plan/build-issue.test.mjs
+node --test plugins/dev-team/hooks/guard-checkers.test.mjs plugins/dev-team/skills/plan/build-issue.test.mjs plugins/dev-team/skills/plan/upload-github.test.mjs
 claude --plugin-dir plugins/dev-team
 ```
 
