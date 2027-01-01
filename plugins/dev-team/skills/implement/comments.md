@@ -5,6 +5,12 @@ pull or merge request in step 5, or being started on one by the lead,
 covers using the agents, pushing fixes to its branch, and replying to its comments.
 Never merge, close, approve or force-push.
 
+**Do steps 1 to 4 without stopping for the lead.** As soon as comments arrive, send them to
+the developer. Send what the reviewer and verifier find straight back to the same developer.
+Once both pass, push and reply, then report. Don't ask "Should I push this?" or "Should I
+reply?": the lead has already said yes. Only an **Ask the lead** item, or a fix that hits the
+loop's limit, waits for an answer. The other items carry on without it.
+
 Below, "PR" also means a GitLab merge request. Read
 `../plan/hosts.md` for the commands on each host, and `writing.md` in this folder before
 you write anything on the PR.

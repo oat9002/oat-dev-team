@@ -92,9 +92,11 @@ it. It gives every comment one short reply in plain words:
 - **Not changed**: why it doesn't make sense, with evidence
 - **Answer** or **Question**
 
-It asks you first when a comment would change what you approved. It
-pushes fixes and posts replies from your account, marked "Written by Claude Code". It
-never merges, and leaves threads for the commenter to resolve.
+It does this from start to end by itself: the developer fixes, the reviewer and verifier
+check, then it pushes, replies and reports to you. It asks you first only when a comment
+would change what you approved, or for the risky steps listed above. It pushes and replies
+from your account, marked "Written by Claude Code". It never merges, and leaves threads for
+the commenter to resolve.
 
 Merging closes the issue, because the description ends with `Closes #<number>`. If you
 merge into a branch other than the default, GitHub and GitLab leave the issue open. Run
